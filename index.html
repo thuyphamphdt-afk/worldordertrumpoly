@@ -1,0 +1,508 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Trump World Order: AI Strategic Edition</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700;800&display=swap');
+
+        body { 
+            margin: 0; 
+            background-color: #020617; 
+            color: #f8fafc; 
+            font-family: 'JetBrains Mono', monospace; 
+            overflow: hidden; 
+        }
+
+        #game-canvas { display: block; cursor: grab; }
+        #game-canvas:active { cursor: grabbing; }
+        
+        .ui-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 10;
+        }
+
+        /* Nút Tactical Console - Nhấn vào đây nếu không thấy bảng điều khiển */
+        .toggle-ui-btn {
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            pointer-events: auto;
+            background: #fbbf24;
+            color: #000;
+            padding: 10px 18px;
+            border-radius: 6px;
+            font-weight: 800;
+            font-size: 12px;
+            cursor: pointer;
+            box-shadow: 0 0 25px rgba(251, 191, 36, 0.5);
+            z-index: 50;
+            text-transform: uppercase;
+            border: 2px solid #000;
+        }
+
+        .control-panel {
+            position: absolute;
+            top: 80px;
+            left: 20px;
+            width: 320px;
+            pointer-events: auto;
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            transition: all 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+            max-height: 85vh;
+            overflow-y: auto;
+            padding-right: 10px;
+        }
+
+        .ui-hidden {
+            transform: translateX(-400px);
+            opacity: 0;
+        }
+
+        .war-panel {
+            background: rgba(15, 23, 42, 0.98);
+            backdrop-filter: blur(25px);
+            border: 1px solid rgba(251, 191, 36, 0.5);
+            border-left: 6px solid #fbbf24;
+            border-radius: 8px;
+            padding: 20px;
+            box-shadow: 0 25px 60px rgba(0,0,0,0.95);
+        }
+
+        .player-card {
+            padding: 12px;
+            border-radius: 8px;
+            border: 1px solid rgba(51, 65, 85, 0.6);
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            background: rgba(30, 41, 59, 0.6);
+            margin-bottom: 8px;
+        }
+
+        .active-player { 
+            border-color: #fbbf24;
+            background: rgba(251, 191, 36, 0.2);
+            box-shadow: 0 0 20px rgba(251, 191, 36, 0.3);
+            transform: scale(1.02);
+        }
+
+        /* Dice Container */
+        .dice-box {
+            width: 100px;
+            height: 100px;
+            background: #ffffff;
+            border: 3px solid #fbbf24;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 60px;
+            font-weight: 900;
+            color: #0f172a;
+            border-radius: 16px;
+            box-shadow: 0 0 35px rgba(251, 191, 36, 0.4);
+            margin: 10px 0;
+        }
+
+        .dice-rolling {
+            animation: shake 0.1s infinite;
+        }
+
+        @keyframes shake {
+            0% { transform: translate(3px, 3px) rotate(0deg); }
+            25% { transform: translate(-3px, -3px) rotate(15deg); }
+            50% { transform: translate(3px, -3px) rotate(-15deg); }
+            75% { transform: translate(-3px, 3px) rotate(8deg); }
+            100% { transform: translate(3px, 3px) rotate(0deg); }
+        }
+
+        .btn-prime {
+            background: linear-gradient(135deg, #fbbf24 0%, #f59e0b 100%);
+            color: #000;
+            font-weight: 900;
+            padding: 20px;
+            border-radius: 8px;
+            text-transform: uppercase;
+            font-size: 15px;
+            width: 100%;
+            cursor: pointer;
+            border: none;
+            letter-spacing: 2px;
+            box-shadow: 0 10px 20px rgba(245, 158, 11, 0.3);
+            animation: pulse-glow 2s infinite;
+        }
+
+        @keyframes pulse-glow {
+            0% { box-shadow: 0 0 0px rgba(251, 191, 36, 0.4); }
+            50% { box-shadow: 0 0 25px rgba(251, 191, 36, 0.7); }
+            100% { box-shadow: 0 0 0px rgba(251, 191, 36, 0.4); }
+        }
+
+        #log-feed {
+            font-size: 11px;
+            max-height: 150px;
+            overflow-y: auto;
+            margin-top: 15px;
+            border-top: 1px solid rgba(251, 191, 36, 0.2);
+            padding-top: 10px;
+        }
+
+        /* Scrollbar styling */
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: transparent; }
+        ::-webkit-scrollbar-thumb { background: #334155; border-radius: 10px; }
+    </style>
+</head>
+<body>
+
+    <button class="toggle-ui-btn" onclick="toggleUI()">MENU ĐIỀU KHIỂN [TAB]</button>
+    <canvas id="game-canvas"></canvas>
+
+    <div class="ui-overlay">
+        <div id="main-ui" class="control-panel">
+            <!-- Player Stats -->
+            <div class="war-panel">
+                <div class="text-[10px] uppercase tracking-[0.3em] text-yellow-500 mb-4 font-black border-b border-yellow-500/30 pb-2">
+                    TÌNH TRẠNG LIÊN MINH
+                </div>
+                <div id="p0-ui" class="player-card">
+                    <div class="w-10 h-10 rounded border-2 border-red-500 p-1 bg-slate-800"><img src="https://api.dicebear.com/7.x/avataaars/svg?seed=Trump" alt="T"></div>
+                    <div class="flex-1">
+                        <div class="text-[10px] text-slate-400 font-black">CMMDR: TRUMP</div>
+                        <div class="text-[18px] font-black text-white" id="p0-money">$0</div>
+                    </div>
+                </div>
+                <div id="p1-ui" class="player-card">
+                    <div class="w-10 h-10 rounded border-2 border-red-900 p-1 bg-slate-800"><img src="https://api.dicebear.com/7.x/avataaars/svg?seed=Xi" alt="X"></div>
+                    <div class="flex-1">
+                        <div class="text-[10px] text-slate-400 font-black">CMMDR: XI</div>
+                        <div class="text-[18px] font-black text-white" id="p1-money">$0</div>
+                    </div>
+                </div>
+                <div id="p2-ui" class="player-card">
+                    <div class="w-10 h-10 rounded border-2 border-blue-600 p-1 bg-slate-800"><img src="https://api.dicebear.com/7.x/avataaars/svg?seed=Putin" alt="P"></div>
+                    <div class="flex-1">
+                        <div class="text-[10px] text-slate-400 font-black">CMMDR: PUTIN</div>
+                        <div class="text-[18px] font-black text-white" id="p2-money">$0</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Action Area -->
+            <div class="war-panel flex flex-col items-center">
+                <div class="text-[10px] text-yellow-500 font-black mb-3">DEPLOYMENT ZONE</div>
+                
+                <!-- Viên xúc xắc -->
+                <div id="dice-visual" class="dice-box">⚀</div>
+                
+                <div class="w-full flex gap-2 mb-4">
+                    <button onclick="askGeminiAdvisor()" class="flex-1 bg-purple-900/40 border border-purple-500 text-purple-200 font-black py-2 rounded text-[10px] uppercase hover:bg-purple-600">🧠 CỐ VẤN AI</button>
+                    <button onclick="getAIIntel()" class="flex-1 bg-blue-900/40 border border-blue-500 text-blue-200 font-black py-2 rounded text-[10px] uppercase hover:bg-blue-600">🛰️ TÌNH BÁO</button>
+                </div>
+
+                <!-- NÚT LẮC XÚC XẮC CHÍNH -->
+                <button id="roll-btn" class="btn-prime">LẮC XÚC XẮC [SPACE]</button>
+
+                <!-- Action choices (Buy/Skip) -->
+                <div id="action-ui" class="hidden flex gap-2 w-full mt-4">
+                    <button id="buy-btn" class="flex-1 bg-emerald-600 hover:bg-emerald-500 text-white font-black py-4 rounded text-[12px] uppercase">THÂU TÓM</button>
+                    <button id="skip-btn" class="flex-1 bg-slate-700 hover:bg-slate-600 text-white font-black py-4 rounded text-[12px] uppercase">BỎ QUA</button>
+                </div>
+
+                <div id="log-feed" class="w-full"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- AI Advisor Modal -->
+    <div id="ai-modal" class="ai-modal fixed top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[500px] bg-slate-950 border-2 border-purple-500 p-8 rounded-xl z-[100] hidden shadow-[0_0_100px_rgba(168,85,247,0.4)]">
+        <h3 class="text-purple-400 font-black mb-4 uppercase text-[12px] border-b border-purple-500/30 pb-2">PHÂN TÍCH CHIẾN LƯỢC</h3>
+        <div id="ai-content" class="text-[14px] text-slate-200 mb-6 max-h-60 overflow-y-auto">Kết nối thần kinh...</div>
+        <button onclick="closeAIModal()" class="w-full py-3 bg-slate-800 text-white text-[11px] font-black rounded">ĐÓNG</button>
+    </div>
+
+    <script>
+        const apiKey = "";
+        const canvas = document.getElementById('game-canvas');
+        const ctx = canvas.getContext('2d');
+        let camera = { x: 0, y: 0, zoom: 0.8, isDragging: false, lastMouseX: 0, lastMouseY: 0 };
+
+        const boardData = [
+            { name: "CĂN CỨ HQ", type: "start", icon: "⭐", desc: "NHẬN $2000", color: "#fbbf24", glow: "rgba(251, 191, 36, 0.5)" },
+            { name: "UKRAINE", type: "prop", color: "#60a5fa", price: 600, rent: 150, icon: "⚔️" },
+            { name: "POLAND", type: "prop", color: "#60a5fa", price: 650, rent: 180, icon: "🛡️" },
+            { name: "AIRDROP", type: "lucky", icon: "📦", desc: "TIẾP TẾ", color: "#cbd5e1" },
+            { name: "ISRAEL", type: "prop", color: "#818cf8", price: 800, rent: 220, icon: "✡️" },
+            { name: "NHÀ TÙ", type: "jail", icon: "⛓️", desc: "BỊ GIỮ", color: "#f87171", glow: "rgba(239, 68, 68, 0.5)" },
+            { name: "TAIWAN", type: "prop", color: "#f87171", price: 900, rent: 250, icon: "🚢" },
+            { name: "JAPAN", type: "prop", color: "#f87171", price: 950, rent: 280, icon: "🗾" },
+            { name: "MỎ DẦU", type: "util", color: "#475569", price: 700, rent: 200, icon: "🛢️" },
+            { name: "IRAN", type: "prop", color: "#fb923c", price: 500, rent: 120, icon: "☢️" },
+            { name: "KHO TIẾP VẬN", type: "lucky", icon: "⏸️", desc: "NGHỈ NGƠI", color: "#4ade80", glow: "rgba(34, 197, 94, 0.5)" },
+            { name: "ĐỨC", type: "prop", color: "#f472b6", price: 1100, rent: 350, icon: "🏰" },
+            { name: "PHÁP", type: "prop", color: "#f472b6", price: 1150, rent: 380, icon: "🗼" },
+            { name: "RÒ RỈ TIN", type: "chance", icon: "📁", desc: "DỮ LIỆU", color: "#cbd5e1" },
+            { name: "NGA", type: "prop", color: "#b91c1c", price: 1500, rent: 500, icon: "❄️" },
+            { name: "LỆNH BẮT", type: "tax", icon: "🚔", desc: "ĐẾN TÙ", color: "#64748b", glow: "rgba(71, 85, 105, 0.5)" },
+            { name: "TRUNG TÂM SỐ", type: "util", color: "#475569", price: 700, rent: 200, icon: "💻" },
+            { name: "TRUNG QUỐC", type: "prop", color: "#dc2626", price: 2000, rent: 750, icon: "🐉" },
+            { name: "CẤM VẬN", type: "tax", icon: "📉", desc: "TRẢ $1000", color: "#fb7185" },
+            { name: "TRIỀU TIÊN", type: "prop", color: "#dc2626", price: 1800, rent: 600, icon: "🇰🇷" },
+        ];
+
+        let players = [
+            { id: 0, name: "TRUMP", money: 12000, pos: 0, color: "#ef4444", avatar: "Trump" },
+            { id: 1, name: "XI", money: 12000, pos: 0, color: "#991b1b", avatar: "Xi" },
+            { id: 2, name: "PUTIN", money: 12000, pos: 0, color: "#2563eb", avatar: "Putin" }
+        ];
+
+        let boardLayout = [];
+        let currentTurn = 0;
+        let isMoving = false;
+        let playerAnims = players.map(() => ({ x: 0, y: 0, targetX: 0, targetY: 0 }));
+        const TILE_SIZE = 160;
+        const diceIcons = ["⚀", "⚁", "⚂", "⚃", "⚄", "⚅"];
+
+        function toggleUI() { document.getElementById('main-ui').classList.toggle('ui-hidden'); }
+
+        async function callGemini(prompt, systemInstruction) {
+            try {
+                const response = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-preview-09-2025:generateContent?key=${apiKey}`, {
+                    method: 'POST', headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ contents: [{ parts: [{ text: prompt }] }], systemInstruction: { parts: [{ text: systemInstruction }] } })
+                });
+                const data = await response.json();
+                return data.candidates?.[0]?.content?.parts?.[0]?.text || "Mất tín hiệu.";
+            } catch (e) { return "Kết nối lỗi."; }
+        }
+
+        async function askGeminiAdvisor() {
+            const modal = document.getElementById('ai-modal');
+            const content = document.getElementById('ai-content');
+            modal.style.display = 'block';
+            content.innerText = "Đang phân tích dữ liệu...";
+            const p = players[currentTurn];
+            const prompt = `Commander ${p.name}, $${p.money}, Vị trí: ${boardData[p.pos].name}. Cho 3 lời khuyên chiến lược ngắn bằng tiếng Việt.`;
+            content.innerHTML = (await callGemini(prompt, "Cố vấn quân sự cấp cao.")).replace(/\n/g, '<br>');
+        }
+
+        async function getAIIntel() {
+            const modal = document.getElementById('ai-modal');
+            const content = document.getElementById('ai-content');
+            modal.style.display = 'block';
+            content.innerText = "Đang quét toàn cục...";
+            const stats = players.map(p => `${p.name}: $${p.money}`).join(', ');
+            const prompt = `Trạng thái: ${stats}. Ai đang thắng? Phân tích cục diện bằng tiếng Việt.`;
+            content.innerHTML = (await callGemini(prompt, "Chuyên gia tình báo toàn cầu.")).replace(/\n/g, '<br>');
+        }
+
+        function closeAIModal() { document.getElementById('ai-modal').style.display = 'none'; }
+
+        function init() {
+            resize();
+            window.addEventListener('resize', resize);
+            
+            // Interaction
+            canvas.addEventListener('mousedown', e => { camera.isDragging = true; camera.lastMouseX = e.clientX; camera.lastMouseY = e.clientY; });
+            window.addEventListener('mouseup', () => camera.isDragging = false);
+            window.addEventListener('mousemove', e => {
+                if (!camera.isDragging) return;
+                camera.x += (e.clientX - camera.lastMouseX);
+                camera.y += (e.clientY - camera.lastMouseY);
+                camera.lastMouseX = e.clientX;
+                camera.lastMouseY = e.clientY;
+            });
+            window.addEventListener('keydown', e => {
+                if(e.key === 'Tab') { e.preventDefault(); toggleUI(); }
+                if(e.code === 'Space') { e.preventDefault(); rollDice(); }
+            });
+
+            players.forEach(p => {
+                p.img = new Image();
+                p.img.src = `https://api.dicebear.com/7.x/avataaars/svg?seed=${p.avatar}&backgroundColor=${p.color.replace('#','')}`;
+            });
+
+            camera.x = canvas.width / 2;
+            camera.y = canvas.height / 2;
+
+            updateUI();
+            requestAnimationFrame(render);
+            addLog("HỆ THỐNG CHIẾN THUẬT ĐÃ SẴN SÀNG.");
+        }
+
+        function resize() {
+            const dpr = window.devicePixelRatio || 1;
+            canvas.width = window.innerWidth * dpr;
+            canvas.height = window.innerHeight * dpr;
+            canvas.style.width = window.innerWidth + 'px';
+            canvas.style.height = window.innerHeight + 'px';
+            ctx.scale(dpr, dpr);
+            calculateLayout();
+        }
+
+        function calculateLayout() {
+            boardLayout = [];
+            const side = 5;
+            const offset = (TILE_SIZE * side) / 2;
+            for (let i = 0; i < side; i++) boardLayout.push({ x: offset - i * TILE_SIZE, y: offset });
+            for (let i = 0; i < side; i++) boardLayout.push({ x: -offset, y: offset - i * TILE_SIZE });
+            for (let i = 0; i < side; i++) boardLayout.push({ x: -offset + i * TILE_SIZE, y: -offset });
+            for (let i = 0; i < side; i++) boardLayout.push({ x: offset, y: -offset + i * TILE_SIZE });
+        }
+
+        function getPos(idx, pIdx) {
+            const cell = boardLayout[idx];
+            const pOffset = (pIdx - 1) * 35;
+            return { x: cell.x + pOffset, y: cell.y + pOffset };
+        }
+
+        function render() {
+            ctx.fillStyle = '#020617';
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+            
+            ctx.save();
+            ctx.translate(camera.x / (window.devicePixelRatio || 1), camera.y / (window.devicePixelRatio || 1));
+            ctx.scale(camera.zoom, camera.zoom);
+
+            // Tiles
+            boardData.forEach((data, i) => {
+                const l = boardLayout[i];
+                const isOwned = data.owner !== undefined;
+                const pColor = isOwned ? players[data.owner].color : '#334155';
+                const isCorner = i % 5 === 0;
+
+                ctx.fillStyle = '#0f172a';
+                ctx.strokeStyle = isCorner ? data.color : (isOwned ? pColor : '#475569');
+                ctx.lineWidth = isCorner ? 8 : 4;
+                ctx.beginPath();
+                ctx.roundRect(l.x - 75, l.y - 75, 150, 150, 12);
+                ctx.fill(); ctx.stroke();
+
+                if(data.color && !isCorner) {
+                    ctx.fillStyle = data.color;
+                    ctx.beginPath(); ctx.roundRect(l.x - 75, l.y - 75, 150, 30, [12, 12, 0, 0]); ctx.fill();
+                }
+
+                ctx.textAlign = 'center';
+                ctx.fillStyle = '#fff';
+                ctx.font = '30px serif'; ctx.fillText(data.icon, l.x, l.y - 10);
+                ctx.font = '800 14px "JetBrains Mono"'; ctx.fillText(data.name, l.x, l.y + 30);
+                ctx.font = '700 12px "JetBrains Mono"'; ctx.fillStyle = '#fbbf24'; ctx.fillText(data.price ? `$${data.price}` : data.desc, l.x, l.y + 50);
+            });
+
+            // Players
+            players.forEach((p, idx) => {
+                const anim = playerAnims[idx];
+                anim.x += (anim.targetX - anim.x) * 0.15;
+                anim.y += (anim.targetY - anim.y) * 0.15;
+                const r = idx === currentTurn ? 35 : 28;
+                ctx.save();
+                ctx.beginPath(); ctx.arc(anim.x, anim.y, r, 0, Math.PI*2); ctx.clip();
+                if(p.img.complete) ctx.drawImage(p.img, anim.x-r, anim.y-r, r*2, r*2);
+                ctx.restore();
+                ctx.strokeStyle = idx === currentTurn ? '#fbbf24' : p.color;
+                ctx.lineWidth = 4;
+                ctx.beginPath(); ctx.arc(anim.x, anim.y, r, 0, Math.PI*2); ctx.stroke();
+            });
+
+            ctx.restore();
+            requestAnimationFrame(render);
+        }
+
+        function rollDice() {
+            if (isMoving) return;
+            isMoving = true;
+            const btn = document.getElementById('roll-btn');
+            const visual = document.getElementById('dice-visual');
+            btn.disabled = true;
+            visual.classList.add('dice-rolling');
+
+            const roll = Math.floor(Math.random() * 6) + 1;
+            let count = 0;
+            const timer = setInterval(() => {
+                visual.innerText = diceIcons[Math.floor(Math.random() * 6)];
+                if (++count > 12) {
+                    clearInterval(timer);
+                    visual.classList.remove('dice-rolling');
+                    visual.innerText = diceIcons[roll - 1];
+                    movePlayer(roll);
+                }
+            }, 80);
+        }
+
+        async function movePlayer(steps) {
+            const p = players[currentTurn];
+            addLog(`${p.name} LẮC ĐƯỢC ${steps} NÚT.`);
+            for(let i=0; i<steps; i++) {
+                p.pos = (p.pos + 1) % boardData.length;
+                if(p.pos === 0) { p.money += 2000; addLog(`QUA HQ: NHẬN $2000.`); }
+                const target = getPos(p.pos, p.id);
+                playerAnims[p.id].targetX = target.x;
+                playerAnims[p.id].targetY = target.y;
+                await new Promise(r => setTimeout(r, 200));
+            }
+            handleLand(p);
+        }
+
+        function handleLand(p) {
+            const cell = boardData[p.pos];
+            if(p.pos === 15) { // Jail
+                p.pos = 5;
+                const jail = getPos(5, p.id);
+                playerAnims[p.id].targetX = jail.x; playerAnims[p.id].targetY = jail.y;
+                addLog(`BỊ BẮT VÀO NHÀ TÙ.`);
+                setTimeout(nextTurn, 1000);
+            } else if((cell.type === 'prop' || cell.type === 'util') && cell.owner === undefined) {
+                document.getElementById('action-ui').classList.remove('hidden');
+                document.getElementById('buy-btn').onclick = () => {
+                    if(p.money >= cell.price) {
+                        p.money -= cell.price; cell.owner = currentTurn;
+                        addLog(`CHIẾM ĐÓNG ${cell.name}.`);
+                    } else addLog(`KHÔNG ĐỦ TIỀN.`);
+                    nextTurn();
+                };
+                document.getElementById('skip-btn').onclick = nextTurn;
+            } else {
+                if(cell.owner !== undefined && cell.owner !== p.id) {
+                    p.money -= cell.rent; players[cell.owner].money += cell.rent;
+                    addLog(`TRẢ $${cell.rent} THUẾ CHO ${players[cell.owner].name}.`);
+                }
+                if(cell.name === "CẤM VẬN") { p.money -= 1000; addLog(`CẤM VẬN KINH TẾ: -$1000.`); }
+                setTimeout(nextTurn, 1000);
+            }
+        }
+
+        function nextTurn() {
+            document.getElementById('action-ui').classList.add('hidden');
+            currentTurn = (currentTurn + 1) % players.length;
+            isMoving = false;
+            document.getElementById('roll-btn').disabled = false;
+            updateUI();
+        }
+
+        function updateUI() {
+            players.forEach((p, i) => {
+                document.getElementById(`p${i}-money`).innerText = `$${p.money.toLocaleString()}`;
+                document.getElementById(`p${i}-ui`).className = `player-card ${i === currentTurn ? 'active-player' : ''}`;
+            });
+        }
+
+        function addLog(msg) {
+            const f = document.getElementById('log-feed');
+            f.innerHTML = `<div class="mb-1 border-l-2 border-yellow-500 pl-2 text-[10px] text-slate-300">${msg}</div>` + f.innerHTML;
+        }
+
+        document.getElementById('roll-btn').onclick = rollDice;
+        init();
+    </script>
+</body>
+</html>
