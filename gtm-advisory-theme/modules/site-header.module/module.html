@@ -1,0 +1,34 @@
+{% set home_url = theme.site_pages_group.home_page.url|default('/', true) %}
+{% set capabilities_url = theme.site_pages_group.capabilities_page.url|default('/capabilities', true) %}
+{% set insights_url = theme.site_pages_group.insights_page.url|default('/insights-and-resources', true) %}
+{% set courses_url = theme.site_pages_group.courses_page.url|default('/courses-and-trainings', true) %}
+{% set active = module.active_page %}
+
+<header class="site-header" data-site-header>
+  <div class="site-header__grid"></div>
+  <nav class="site-header__nav">
+    <a href="{{ home_url }}" class="site-header__logo">
+      <span class="site-header__logo-dot"></span>GTM Advisory &amp; Architects
+    </a>
+
+    <div class="site-header__links">
+      <a href="{{ home_url }}#about" class="site-header__link">About</a>
+      <a href="{{ capabilities_url }}" class="site-header__link{% if active == 'capabilities' %} is-active{% endif %}">Capabilities</a>
+      <a href="{{ insights_url }}" class="site-header__link{% if active == 'insights' %} is-active{% endif %}">Insights &amp; Resources</a>
+      <a href="{{ courses_url }}" class="site-header__link{% if active == 'courses' %} is-active{% endif %}">Courses &amp; Trainings</a>
+      <a href="{{ home_url }}#schedule" class="site-header__cta">Schedule a Consultation</a>
+    </div>
+
+    <button type="button" class="site-header__toggle" data-header-toggle aria-expanded="false" aria-controls="site-header-mobile-panel" aria-label="Open menu">
+      <span></span><span></span><span></span>
+    </button>
+  </nav>
+
+  <div class="site-header__mobile-panel" id="site-header-mobile-panel" data-header-mobile-panel>
+    <a href="{{ home_url }}#about" class="site-header__mobile-link">About</a>
+    <a href="{{ capabilities_url }}" class="site-header__mobile-link{% if active == 'capabilities' %} is-active{% endif %}">Capabilities</a>
+    <a href="{{ insights_url }}" class="site-header__mobile-link{% if active == 'insights' %} is-active{% endif %}">Insights &amp; Resources</a>
+    <a href="{{ courses_url }}" class="site-header__mobile-link{% if active == 'courses' %} is-active{% endif %}">Courses &amp; Trainings</a>
+    <a href="{{ home_url }}#schedule" class="site-header__mobile-link" style="color:var(--accent);">Schedule a Consultation</a>
+  </div>
+</header>

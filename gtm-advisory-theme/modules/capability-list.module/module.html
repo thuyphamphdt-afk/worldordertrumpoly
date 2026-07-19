@@ -1,0 +1,24 @@
+{% set table_id = theme.hubdb_group.capabilities_table_id %}
+{% set rows = hubdb_table_rows(table_id, "orderBy=sort_order") if table_id else [] %}
+
+<div class="capability-list">
+  {% if rows %}
+    {% for row in rows %}
+      <div class="capability-row{% if row.is_hub_row %} capability-row--hub{% endif %}">
+        <div class="capability-row__num">{{ row.num }}</div>
+        <h3 class="capability-row__title">{{ row.title }} {% if row.tag %}<span class="capability-row__tag">{{ row.tag }}</span>{% endif %}</h3>
+        <div class="capability-row__desc">{{ row.description }}</div>
+      </div>
+    {% endfor %}
+  {% else %}
+    {# TODO: real content needed — create the Capabilities HubDB table from
+       hubdb/capabilities.schema.json, import hubdb/capabilities.rows.csv,
+       then paste the table ID into theme field
+       hubdb_group.capabilities_table_id. #}
+    <div class="capability-row">
+      <div class="capability-row__num">—</div>
+      <h3 class="capability-row__title">Capabilities table not connected</h3>
+      <div class="capability-row__desc">Set the Capabilities HubDB table ID in theme settings to populate this list.</div>
+    </div>
+  {% endif %}
+</div>

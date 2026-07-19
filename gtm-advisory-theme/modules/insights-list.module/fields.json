@@ -1,0 +1,22 @@
+[
+  {
+    "name": "blog_name",
+    "label": "Blog name (content group slug)",
+    "type": "text",
+    "default": "default",
+    "help_text": "The internal blog name/slug from Marketing > Website > Blog settings. 'default' is the auto-created blog on most portals."
+  },
+  {
+    "name": "posts_to_fetch",
+    "label": "Max posts to fetch for filtering/pagination",
+    "type": "number",
+    "default": 60,
+    "help_text": "Posts beyond this count won't appear in the client-side tag filter/load-more. Raise if the blog grows past this."
+  },
+  {
+    "name": "batch_size",
+    "label": "Posts per 'load more' batch",
+    "type": "number",
+    "default": 6
+  }
+]

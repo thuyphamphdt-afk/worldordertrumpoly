@@ -1,0 +1,165 @@
+[
+  {
+    "name": "brand_group",
+    "label": "Brand",
+    "type": "group",
+    "children": [
+      {
+        "name": "accent",
+        "label": "Accent color",
+        "type": "choice",
+        "display": "select",
+        "choices": [
+          ["#F2B705", "Amber (default)"],
+          ["#FBBF24", "Amber (light alt)"],
+          ["#B45309", "Accent deep"],
+          ["#10B981", "Emerald (legacy, unused)"]
+        ],
+        "default": "#F2B705"
+      },
+      {
+        "name": "accent_deep",
+        "label": "Accent (deep / hover) color",
+        "type": "color",
+        "default": {
+          "color": "#B45309",
+          "opacity": 100
+        }
+      }
+    ]
+  },
+  {
+    "name": "booking_group",
+    "label": "Consultation booking",
+    "type": "group",
+    "children": [
+      {
+        "name": "booking_mode",
+        "label": "Booking mode",
+        "type": "choice",
+        "display": "radio",
+        "choices": [
+          ["simple", "Simple (email capture -> HubSpot Form)"],
+          ["widget", "Widget (HubSpot Meetings embed)"]
+        ],
+        "default": "simple",
+        "help_text": "Simple mode renders a native HubSpot form that captures an email and hands off to a workflow. Widget mode embeds a HubSpot Meetings scheduling page. Decided 2026: simple is the live default; widget stays available as a toggle."
+      },
+      {
+        "name": "meetings_embed_url",
+        "label": "HubSpot Meetings embed URL (widget mode)",
+        "type": "text",
+        "default": "",
+        "help_text": "TODO: paste your HubSpot Meetings link (e.g. https://meetings.hubspot.com/your-slug) once the Meetings tool is configured in this portal."
+      },
+      {
+        "name": "simple_booking_form_id",
+        "label": "HubSpot Form GUID (simple mode)",
+        "type": "text",
+        "default": "",
+        "help_text": "TODO: paste the form GUID for the 'Send times' email-capture form, created in HubSpot > Marketing > Forms."
+      }
+    ]
+  },
+  {
+    "name": "newsletter_group",
+    "label": "Footer newsletter signup",
+    "type": "group",
+    "children": [
+      {
+        "name": "newsletter_form_id",
+        "label": "HubSpot Form GUID (newsletter)",
+        "type": "text",
+        "default": "",
+        "help_text": "TODO: paste the form GUID for the footer newsletter signup form."
+      }
+    ]
+  },
+  {
+    "name": "hubdb_group",
+    "label": "HubDB table IDs",
+    "type": "group",
+    "children": [
+      {
+        "name": "capabilities_table_id",
+        "label": "Capabilities table ID",
+        "type": "text",
+        "default": "",
+        "help_text": "TODO: run `hs hubdb create hubdb/capabilities.schema.json` then `hs hubdb import <tableId> hubdb/capabilities.rows.csv`, then paste the resulting table ID here."
+      },
+      {
+        "name": "books_table_id",
+        "label": "Books table ID",
+        "type": "text",
+        "default": "",
+        "help_text": "TODO: create from hubdb/books.schema.json + hubdb/books.rows.csv, paste table ID here."
+      },
+      {
+        "name": "courses_table_id",
+        "label": "Courses table ID",
+        "type": "text",
+        "default": "",
+        "help_text": "TODO: create from hubdb/courses.schema.json + hubdb/courses.rows.csv, paste table ID here."
+      },
+      {
+        "name": "reviews_table_id",
+        "label": "Reviews table ID",
+        "type": "text",
+        "default": "",
+        "help_text": "TODO: create from hubdb/reviews.schema.json + hubdb/reviews.rows.csv, paste table ID here."
+      }
+    ]
+  },
+  {
+    "name": "site_pages_group",
+    "label": "Site navigation pages",
+    "type": "group",
+    "children": [
+      {
+        "name": "home_page",
+        "label": "Home page",
+        "type": "page",
+        "default": {}
+      },
+      {
+        "name": "capabilities_page",
+        "label": "Capabilities page",
+        "type": "page",
+        "default": {}
+      },
+      {
+        "name": "insights_page",
+        "label": "Insights & Resources page",
+        "type": "page",
+        "default": {}
+      },
+      {
+        "name": "courses_page",
+        "label": "Courses & Trainings page",
+        "type": "page",
+        "default": {}
+      }
+    ]
+  },
+  {
+    "name": "social_group",
+    "label": "Social links",
+    "type": "group",
+    "children": [
+      {
+        "name": "linkedin_url",
+        "label": "LinkedIn URL",
+        "type": "text",
+        "default": "",
+        "help_text": "TODO: real LinkedIn company page URL (reference design has this as a '#' placeholder)."
+      },
+      {
+        "name": "twitter_url",
+        "label": "X / Twitter URL",
+        "type": "text",
+        "default": "",
+        "help_text": "TODO: real X/Twitter profile URL (reference design has this as a '#' placeholder)."
+      }
+    ]
+  }
+]

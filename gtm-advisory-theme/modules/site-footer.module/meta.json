@@ -1,0 +1,13 @@
+{
+  "label": "Site Footer",
+  "css_assets": [],
+  "external_js": [],
+  "global": true,
+  "help_text": "Black footer with brand/newsletter column, Navigate links, Contact links, and bottom copyright bar.",
+  "host_template_types": ["PAGE"],
+  "js_assets": [],
+  "other_assets": [],
+  "smart_type": "NOT_SMART",
+  "tags": [],
+  "is_available_for_new_content": true
+}

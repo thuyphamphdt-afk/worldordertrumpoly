@@ -1,0 +1,13 @@
+{
+  "label": "Books List (HubDB)",
+  "css_assets": [],
+  "external_js": [],
+  "global": false,
+  "help_text": "2-column book cards sourced from the Books HubDB table. Prices can be hidden site-wide via the showBookPrices field.",
+  "host_template_types": ["PAGE"],
+  "js_assets": [],
+  "other_assets": [],
+  "smart_type": "NOT_SMART",
+  "tags": [],
+  "is_available_for_new_content": true
+}

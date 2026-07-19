@@ -1,0 +1,61 @@
+{% set booking_mode = theme.booking_group.booking_mode|default('simple', true) %}
+{% set meetings_url = theme.booking_group.meetings_embed_url %}
+{% set simple_form_id = theme.booking_group.simple_booking_form_id %}
+
+<section id="schedule" class="section">
+  <div class="wrap">
+    <div class="schedule-head">
+      <div>
+        <div class="eyebrow-label">SCHEDULE A CONSULTATION</div>
+        <h2 class="h2 h2--schedule">Pick a time to talk GTM.</h2>
+      </div>
+      <p class="schedule-head__sub">30 minutes, no deck required. Bring whatever is actually stuck, positioning, budget, or a launch that is slipping.</p>
+    </div>
+
+    <div class="booking-card">
+      {% if booking_mode == 'widget' %}
+
+        {% if meetings_url %}
+          {# HubSpot Meetings tool handles its own booking + confirmation UI
+             once scheduled — no custom "submitted" state needed here. #}
+          <div class="booking-widget-embed">
+            <iframe src="{{ meetings_url }}" title="Schedule a consultation"></iframe>
+          </div>
+        {% else %}
+          {# TODO: real content needed — paste a HubSpot Meetings link into
+             theme field booking_group.meetings_embed_url (Marketing >
+             Meetings in your portal) to activate the live scheduler. #}
+          <div class="booking-simple">
+            <p class="booking-simple__copy">Widget booking mode is selected, but no HubSpot Meetings link has been configured yet.</p>
+            <p class="booking-simple__copy">Set <strong>Booking mode &rarr; Widget</strong> and paste your Meetings URL into the theme's "HubSpot Meetings embed URL" field.</p>
+          </div>
+        {% endif %}
+
+      {% else %}
+
+        {% if simple_form_id %}
+          <div class="booking-simple">
+            <p class="booking-simple__copy">Skip the calendar back-and-forth. Leave your email and we will send three open times within a day.</p>
+            {% form
+              form_id=simple_form_id,
+              response_message="REQUEST RECEIVED — a confirmation will land in your inbox shortly."
+            %}
+          </div>
+        {% else %}
+          {# TODO: real content needed — create a single-field (email) form
+             in Marketing > Forms, wire it to a workflow that notifies the
+             team, then paste its GUID into theme field
+             booking_group.simple_booking_form_id. #}
+          <div class="booking-simple">
+            <p class="booking-simple__copy">Skip the calendar back-and-forth. Leave your email and we will send three open times within a day.</p>
+            <div class="booking-simple__form">
+              <input type="email" placeholder="Your email" disabled />
+              <button type="button" disabled>Send times</button>
+            </div>
+          </div>
+        {% endif %}
+
+      {% endif %}
+    </div>
+  </div>
+</section>

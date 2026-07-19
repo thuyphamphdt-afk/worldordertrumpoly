@@ -1,0 +1,13 @@
+{
+  "label": "Site Header",
+  "css_assets": [],
+  "external_js": [],
+  "global": true,
+  "help_text": "Sticky dark nav bar with logo, primary links, and Schedule a Consultation CTA. Collapses to a hamburger + mobile dropdown below 1080px.",
+  "host_template_types": ["PAGE"],
+  "js_assets": [],
+  "other_assets": [],
+  "smart_type": "NOT_SMART",
+  "tags": [],
+  "is_available_for_new_content": true
+}

@@ -1,0 +1,13 @@
+{
+  "label": "Consultation Booking",
+  "css_assets": [],
+  "external_js": [],
+  "global": false,
+  "help_text": "Home page #schedule section. Renders a HubSpot Form (simple mode) or a HubSpot Meetings embed (widget mode) depending on the theme's Booking Mode setting.",
+  "host_template_types": ["PAGE"],
+  "js_assets": [],
+  "other_assets": [],
+  "smart_type": "NOT_SMART",
+  "tags": [],
+  "is_available_for_new_content": true
+}

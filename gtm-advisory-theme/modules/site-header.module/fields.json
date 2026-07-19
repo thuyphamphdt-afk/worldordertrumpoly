@@ -1,0 +1,15 @@
+[
+  {
+    "name": "active_page",
+    "label": "Active page (for nav highlight)",
+    "type": "choice",
+    "display": "select",
+    "choices": [
+      ["home", "Home"],
+      ["capabilities", "Capabilities"],
+      ["insights", "Insights & Resources"],
+      ["courses", "Courses & Trainings"]
+    ],
+    "default": "home"
+  }
+]

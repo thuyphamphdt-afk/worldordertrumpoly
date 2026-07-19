@@ -1,0 +1,18 @@
+<section id="about" class="section">
+  <div class="wrap about-grid">
+    {% if module.portrait_image.src %}
+      <img src="{{ module.portrait_image.src }}" alt="{{ module.portrait_image.alt }}" class="about-portrait" style="object-fit:cover;" width="{{ module.portrait_image.width }}" height="{{ module.portrait_image.height }}" loading="lazy" />
+    {% else %}
+      {# TODO: real content needed — upload a portrait photo via this
+         module's "Portrait photo" field. Placeholder box shown until then. #}
+      <div class="about-portrait">[ PORTRAIT ]</div>
+    {% endif %}
+
+    <div>
+      <div class="eyebrow-label">ABOUT</div>
+      <h2 class="h2">{{ module.heading }}</h2>
+      <div class="body-copy">{{ module.body }}</div>
+      <a href="#schedule" class="btn btn-fill">Start with a discussion</a>
+    </div>
+  </div>
+</section>

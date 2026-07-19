@@ -1,0 +1,42 @@
+{% set table_id = theme.hubdb_group.books_table_id %}
+{% set rows = hubdb_table_rows(table_id, "orderBy=sort_order") if table_id else [] %}
+
+<div class="books-grid">
+  {% if rows %}
+    {% for book in rows %}
+      <div class="book-card">
+        {% if book.cover_image and book.cover_image.url %}
+          <img src="{{ book.cover_image.url }}" alt="{{ book.title }} cover" style="width:100%;aspect-ratio:2/3;object-fit:cover;border:1px solid var(--accent-deep);" loading="lazy" />
+        {% else %}
+          {# TODO: real content needed — upload real cover art to this row's
+             cover_image column in the Books HubDB table. Placeholder shown
+             until then. #}
+          <div class="book-card__cover">
+            <div class="book-card__cover-press">GTM ADVISORY PRESS</div>
+            <div class="book-card__cover-title">{{ book.cover_title }}</div>
+          </div>
+        {% endif %}
+        <div>
+          <h4 class="book-card__title">{{ book.title }}</h4>
+          <div class="book-card__subtitle">{{ book.subtitle }}</div>
+          {% if module.show_prices %}<div class="book-card__price">{{ book.price }}</div>{% endif %}
+          {% if book.buy_link %}
+            <a href="{{ book.buy_link }}" class="btn btn-fill">Buy the book</a>
+          {% else %}
+            {# TODO: real content needed — no checkout wired. Paste a HubSpot
+               Payments or Stripe Payment Link into this row's buy_link
+               column in the Books HubDB table. #}
+            <a href="#" class="btn btn-fill" aria-disabled="true">Buy the book</a>
+          {% endif %}
+        </div>
+      </div>
+    {% endfor %}
+  {% else %}
+    <p class="body-copy">
+      {# TODO: real content needed — create the Books HubDB table from
+         hubdb/books.schema.json, import hubdb/books.rows.csv, then paste
+         the table ID into theme field hubdb_group.books_table_id. #}
+      Books table not connected.
+    </p>
+  {% endif %}
+</div>

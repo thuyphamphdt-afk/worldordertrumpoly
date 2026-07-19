@@ -1,0 +1,13 @@
+{
+  "name": "gtm_reviews",
+  "label": "Reviews",
+  "useForPages": false,
+  "columns": [
+    { "name": "name", "label": "Name", "type": "TEXT" },
+    { "name": "course", "label": "Course taken", "type": "TEXT" },
+    { "name": "rating", "label": "Rating (1-5)", "type": "NUMBER" },
+    { "name": "quote", "label": "Quote", "type": "TEXT" },
+    { "name": "approved", "label": "Approved (only approved rows are queried)", "type": "BOOLEAN" },
+    { "name": "sort_order", "label": "Sort order", "type": "NUMBER" }
+  ]
+}

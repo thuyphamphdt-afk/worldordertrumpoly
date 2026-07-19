@@ -1,0 +1,14 @@
+{
+  "name": "gtm_courses",
+  "label": "Courses",
+  "useForPages": false,
+  "columns": [
+    { "name": "format", "label": "Format (e.g. Live cohort · 4 weeks)", "type": "TEXT" },
+    { "name": "title", "label": "Title", "type": "TEXT" },
+    { "name": "description", "label": "Description", "type": "TEXT" },
+    { "name": "duration", "label": "Duration", "type": "TEXT" },
+    { "name": "price", "label": "Price (display string, e.g. $450)", "type": "TEXT" },
+    { "name": "enroll_link", "label": "Enroll link (HubSpot Payments or Stripe Payment Link)", "type": "URL" },
+    { "name": "sort_order", "label": "Sort order", "type": "NUMBER" }
+  ]
+}

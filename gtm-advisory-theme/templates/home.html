@@ -1,0 +1,30 @@
+<!--
+  templateType: page
+  isAvailableForNewContent: true
+  label: GTM Advisory - Home
+-->
+<!doctype html>
+<html lang="en">
+<head>
+  {{ standard_header_includes }}
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ html_title }}</title>
+  {{ require_css(get_asset_url("../css/theme.css")) }}
+</head>
+<body style="--accent: {{ theme.brand_group.accent }}; --accent-deep: {{ theme.brand_group.accent_deep.color }};">
+
+  {% module "header" path="../modules/site-header.module", active_page="home" %}
+
+  {% module "hero" path="../modules/hero-banner.module" %}
+
+  {% module "about" path="../modules/about-section.module" %}
+
+  {% module "booking" path="../modules/consultation-booking.module" %}
+
+  {% module "footer" path="../modules/site-footer.module" %}
+
+  {{ require_js(get_asset_url("../js/theme.js")) }}
+  {{ standard_footer_includes }}
+</body>
+</html>
