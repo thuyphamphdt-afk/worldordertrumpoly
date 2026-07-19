@@ -1,0 +1,31 @@
+{% set table_id = theme.hubdb_group.reviews_table_id %}
+{# Only approved rows are ever queried — unapproved reviews never reach the page. #}
+{% set rows = hubdb_table_rows(table_id, "approved=true&orderBy=sort_order") if table_id else [] %}
+
+<div class="review-grid">
+  {% if rows %}
+    {% for review in rows %}
+      <div class="review-card">
+        <div class="review-card__head">
+          <span class="review-card__stars">{% for i in range(1, 6) %}{% if i <= review.rating %}&#9733;{% else %}&#9734;{% endif %}{% endfor %}</span>
+          <span class="review-card__badge">Verified</span>
+        </div>
+        <p class="review-card__quote">&quot;{{ review.quote }}&quot;</p>
+        <div class="review-card__foot">
+          <div class="review-card__name">{{ review.name }}</div>
+          <div class="review-card__course">{{ review.course }}</div>
+        </div>
+      </div>
+    {% endfor %}
+  {% else %}
+    <p class="body-copy">
+      {# TODO: real content needed — create the Reviews HubDB table from
+         hubdb/reviews.schema.json (includes an approved boolean column),
+         import hubdb/reviews.rows.csv, then paste the table ID into theme
+         field hubdb_group.reviews_table_id. There is still no public
+         submission form for new reviews — new rows must be added directly
+         in HubDB (with approved left unchecked until moderated). #}
+      Reviews table not connected.
+    </p>
+  {% endif %}
+</div>

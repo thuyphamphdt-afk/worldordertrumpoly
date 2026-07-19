@@ -1,0 +1,14 @@
+[
+  {
+    "name": "hero_headline",
+    "label": "Hero headline (first line)",
+    "type": "text",
+    "default": "GTM, engineered."
+  },
+  {
+    "name": "capabilities_url",
+    "label": "Capabilities page (for \"View capabilities\" link)",
+    "type": "page",
+    "default": {}
+  }
+]

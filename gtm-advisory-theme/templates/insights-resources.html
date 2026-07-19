@@ -1,0 +1,61 @@
+<!--
+  templateType: page
+  isAvailableForNewContent: true
+  label: GTM Advisory - Insights & Resources
+-->
+<!doctype html>
+<html lang="en">
+<head>
+  {{ standard_header_includes }}
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ html_title }}</title>
+  {{ require_css(get_asset_url("../css/theme.css")) }}
+</head>
+<body style="--accent: {{ theme.brand_group.accent }}; --accent-deep: {{ theme.brand_group.accent_deep.color }};">
+
+  {% module "header" path="../modules/site-header.module", active_page="insights" %}
+
+  {% set home_url = theme.site_pages_group.home_page.url|default('/', true) %}
+  {% set blog_name = "default" %}
+  {% set total_posts = blog_total_post_count(blog_name) %}
+  {% set tag_count = blog_tags(blog_name)|length %}
+  {% set books_table_id = theme.hubdb_group.books_table_id %}
+  {% set book_count = hubdb_table_rows(books_table_id)|length if books_table_id else 2 %}
+
+  <section class="hero-banner">
+    <div class="hero-banner__grid"></div>
+    <div class="hero-banner__corner hero-banner__corner--left"></div>
+    <div class="hero-banner__corner hero-banner__corner--right"></div>
+    <div class="hero-banner__inner hero-banner__inner--page">
+      <a href="{{ home_url }}" class="back-link">&larr; Back to home</a>
+      <div class="eyebrow eyebrow--plain">Insights &amp; Resources</div>
+      <h1 class="hero-h1 page-h1--wide">Frameworks from live GTM and offshore operations work.</h1>
+      <div class="hero-underline" style="width:64px;"></div>
+      <p class="hero-sub" style="max-width:560px;">Practical write ups and books, no gated PDFs.</p>
+      <div class="hero-stats">
+        <div><span class="hero-stats__num">{{ total_posts }}</span><span class="hero-stats__label">articles</span></div>
+        <div><span class="hero-stats__num">{{ book_count }}</span><span class="hero-stats__label">books</span></div>
+        <div><span class="hero-stats__num">{{ tag_count }}</span><span class="hero-stats__label">topics</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--beige" style="padding:56px 0 80px;">
+    <div class="wrap">
+      {% module "insights" path="../modules/insights-list.module" %}
+
+      <div class="section-head-row" style="margin-top:56px;margin-bottom:28px;">
+        <h3>Resources</h3>
+        <span class="section-head-row__count">Books</span>
+      </div>
+      {% module "books" path="../modules/books-list.module" %}
+    </div>
+  </section>
+
+  {% module "footer" path="../modules/site-footer.module" %}
+
+  {{ require_js(get_asset_url("../js/theme.js")) }}
+  {{ standard_footer_includes }}
+</body>
+</html>

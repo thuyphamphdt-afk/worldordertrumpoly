@@ -1,0 +1,46 @@
+{% set blog_name = module.blog_name|default('default', true) %}
+{% set posts = blog_recent_posts(blog_name, module.posts_to_fetch) %}
+{% set all_tags = blog_tags(blog_name) %}
+{% set batch_size = module.batch_size %}
+
+<div class="insights-list" data-insights-list data-batch-size="{{ batch_size }}">
+  <div class="section-head-row">
+    <h3>Insights</h3>
+    <span class="section-head-row__count" data-insights-count>{{ posts|length }} article{{ '' if posts|length == 1 else 's' }}</span>
+  </div>
+
+  <div class="chip-row" data-insights-tags>
+    <button type="button" class="chip is-selected" data-tag-filter="all">All</button>
+    {% for tag in all_tags %}
+      <button type="button" class="chip" data-tag-filter="{{ tag.slug }}">{{ tag.name }}</button>
+    {% endfor %}
+  </div>
+
+  <div class="blog-grid" data-insights-grid>
+    {% for post in posts %}
+      {% set words = post.post_body|striptags|length / 5 %}
+      {% set read_min = (words / 200)|round(0, 'ceil') %}
+      <div class="post-card"
+        data-insights-card
+        data-tags="{{ post.tag_list|map(attribute='slug')|join(',') }}">
+        {% if post.tag_list %}<span class="post-card__tag">{{ post.tag_list[0].name }}</span>{% endif %}
+        <h4 class="post-card__title">{{ post.name }}</h4>
+        <p class="post-card__desc">{{ post.post_summary|striptags }}</p>
+        <div class="post-card__foot">
+          <span>{{ [read_min, 1]|max }} min read</span>
+          <a href="{{ post.absolute_url }}" class="post-card__read-link">Read &rarr;</a>
+        </div>
+      </div>
+    {% else %}
+      {# TODO: real content needed — publish posts in Marketing > Website >
+         Blog (blog name: "{{ blog_name }}"). Nothing to show yet. #}
+      <p class="body-copy">No posts published yet.</p>
+    {% endfor %}
+  </div>
+
+  <div class="load-more-row" data-insights-load-more-row>
+    <button type="button" class="btn-pill" data-insights-load-more>
+      Load more insights <span class="arrow">&darr;</span>
+    </button>
+  </div>
+</div>

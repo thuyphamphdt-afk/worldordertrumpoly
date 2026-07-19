@@ -1,0 +1,20 @@
+[
+  {
+    "name": "portrait_image",
+    "label": "Portrait photo",
+    "type": "image",
+    "default": { "src": "", "alt": "Portrait of the GTM Advisory & Architects founder" }
+  },
+  {
+    "name": "heading",
+    "label": "Heading",
+    "type": "text",
+    "default": "Marketing built like infrastructure, not a campaign."
+  },
+  {
+    "name": "body",
+    "label": "Body copy",
+    "type": "richtext",
+    "default": "<p>GTM Advisory &amp; Architects is a full stack marketing partner combining senior GTM strategy with scalable offshore marketing operations built and managed from Vietnam. Most engagements start with a resource planning audit: where the budget and headcount are actually going, versus where the model says they should. From there, we build and staff the stack layer by layer.</p>"
+  }
+]

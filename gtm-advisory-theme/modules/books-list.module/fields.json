@@ -1,0 +1,8 @@
+[
+  {
+    "name": "show_prices",
+    "label": "Show book prices",
+    "type": "boolean",
+    "default": true
+  }
+]

@@ -1,0 +1,13 @@
+{
+  "name": "gtm_capabilities",
+  "label": "Capabilities",
+  "useForPages": false,
+  "columns": [
+    { "name": "num", "label": "Number", "type": "TEXT" },
+    { "name": "title", "label": "Title", "type": "TEXT" },
+    { "name": "tag", "label": "Tag (optional)", "type": "TEXT" },
+    { "name": "description", "label": "Description", "type": "TEXT" },
+    { "name": "is_hub_row", "label": "Is orchestration/hub row", "type": "BOOLEAN" },
+    { "name": "sort_order", "label": "Sort order (ascending render order)", "type": "NUMBER" }
+  ]
+}

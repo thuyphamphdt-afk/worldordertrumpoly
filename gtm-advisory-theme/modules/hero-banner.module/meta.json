@@ -1,0 +1,13 @@
+{
+  "label": "Home Hero (headline + circuit diagram)",
+  "css_assets": [],
+  "external_js": [],
+  "global": false,
+  "help_text": "Beige hero banner for the Home page: eyebrow, editable H1, subhead, two CTAs, and the static AI MRP circuit SVG diagram.",
+  "host_template_types": ["PAGE"],
+  "js_assets": [],
+  "other_assets": [],
+  "smart_type": "NOT_SMART",
+  "tags": [],
+  "is_available_for_new_content": true
+}

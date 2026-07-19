@@ -1,0 +1,14 @@
+{
+  "name": "gtm_books",
+  "label": "Books",
+  "useForPages": false,
+  "columns": [
+    { "name": "title", "label": "Title", "type": "TEXT" },
+    { "name": "subtitle", "label": "Subtitle", "type": "TEXT" },
+    { "name": "price", "label": "Price (display string, e.g. $34)", "type": "TEXT" },
+    { "name": "cover_title", "label": "Cover placeholder title (all caps)", "type": "TEXT" },
+    { "name": "cover_image", "label": "Cover image", "type": "IMAGE" },
+    { "name": "buy_link", "label": "Buy link (HubSpot Payments or Stripe Payment Link)", "type": "URL" },
+    { "name": "sort_order", "label": "Sort order", "type": "NUMBER" }
+  ]
+}

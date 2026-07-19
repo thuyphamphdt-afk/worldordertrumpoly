@@ -1,0 +1,49 @@
+<!--
+  templateType: page
+  isAvailableForNewContent: true
+  label: GTM Advisory - Capabilities
+-->
+<!doctype html>
+<html lang="en">
+<head>
+  {{ standard_header_includes }}
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ html_title }}</title>
+  {{ require_css(get_asset_url("../css/theme.css")) }}
+</head>
+<body style="--accent: {{ theme.brand_group.accent }}; --accent-deep: {{ theme.brand_group.accent_deep.color }};">
+
+  {% module "header" path="../modules/site-header.module", active_page="capabilities" %}
+
+  {% set home_url = theme.site_pages_group.home_page.url|default('/', true) %}
+
+  <section class="section" style="padding:72px 0 52px;">
+    <div class="wrap">
+      <a href="{{ home_url }}" class="back-link">&larr; Back to home</a>
+      <div class="eyebrow-label">CAPABILITIES</div>
+      <h1 class="page-h1">Every layer of GTM, run by one partner.</h1>
+      <p class="page-sub">Engage the layers you need, or hand over the whole stack. Each one plugs into the AI powered resource planning engine at the center, staffed through our offshore team in Vietnam.</p>
+    </div>
+  </section>
+
+  <section class="section" style="padding:0 0 100px;">
+    <div class="wrap">
+      {% module "capabilities" path="../modules/capability-list.module" %}
+
+      <div class="cta-banner">
+        <div>
+          <h3>Not sure which layers you need?</h3>
+          <p>A 30 minute discussion is usually enough to map it out.</p>
+        </div>
+        <a href="{{ home_url }}#schedule" class="btn btn-fill" style="flex-shrink:0;">Schedule a Consultation</a>
+      </div>
+    </div>
+  </section>
+
+  {% module "footer" path="../modules/site-footer.module" %}
+
+  {{ require_js(get_asset_url("../js/theme.js")) }}
+  {{ standard_footer_includes }}
+</body>
+</html>

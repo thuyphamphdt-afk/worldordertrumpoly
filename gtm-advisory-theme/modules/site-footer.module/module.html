@@ -1,0 +1,65 @@
+{% set home_url = theme.site_pages_group.home_page.url|default('/', true) %}
+{% set capabilities_url = theme.site_pages_group.capabilities_page.url|default('/capabilities', true) %}
+{% set insights_url = theme.site_pages_group.insights_page.url|default('/insights-and-resources', true) %}
+{% set courses_url = theme.site_pages_group.courses_page.url|default('/courses-and-trainings', true) %}
+{% set newsletter_form_id = theme.newsletter_group.newsletter_form_id %}
+{% set linkedin_url = theme.social_group.linkedin_url %}
+{% set twitter_url = theme.social_group.twitter_url %}
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="site-footer__grid">
+      <div>
+        <div class="site-footer__brand">
+          <span class="site-footer__brand-dot"></span>GTM Advisory &amp; Architects
+        </div>
+        <p class="site-footer__desc">Your partner for strategic marketing and scalable offshore marketing operations in Vietnam.</p>
+
+        {% if newsletter_form_id %}
+          {# Native HubSpot Form embed — create a simple "email only" form in
+             Marketing > Forms and paste its GUID into the theme's
+             "Footer newsletter signup" field to activate this. #}
+          {% form
+            form_id=newsletter_form_id,
+            response_message="Thanks — you're on the list."
+          %}
+        {% else %}
+          {# TODO: real content needed — no HubSpot Form wired yet.
+             Paste a Form GUID into theme field newsletter_group.newsletter_form_id
+             to replace this static placeholder with a working embed. #}
+          <div class="site-footer__newsletter">
+            <input type="email" placeholder="Your email" disabled />
+            <button type="button" disabled>Subscribe</button>
+          </div>
+        {% endif %}
+      </div>
+
+      <div>
+        <h4>Navigate</h4>
+        <ul>
+          <li><a href="{{ home_url }}#about">About</a></li>
+          <li><a href="{{ capabilities_url }}">Capabilities</a></li>
+          <li><a href="{{ insights_url }}">Insights &amp; Resources</a></li>
+          <li><a href="{{ courses_url }}">Courses &amp; Trainings</a></li>
+          <li><a href="{{ home_url }}#schedule">Schedule a Consultation</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h4>Contact</h4>
+        <ul>
+          <li><a href="mailto:hello@gtmadvisory.co">hello@gtmadvisory.co</a></li>
+          {# TODO: real content needed — paste real profile URLs into theme
+             fields social_group.linkedin_url / social_group.twitter_url. #}
+          <li><a href="{{ linkedin_url|default('#', true) }}">LinkedIn</a></li>
+          <li><a href="{{ twitter_url|default('#', true) }}">X / Twitter</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="site-footer__bottom">
+      <span>&copy; 2026 GTM Advisory &amp; Architects</span>
+      <span>Strategic marketing, built to scale.</span>
+    </div>
+  </div>
+</footer>

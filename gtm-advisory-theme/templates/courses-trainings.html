@@ -1,0 +1,58 @@
+<!--
+  templateType: page
+  isAvailableForNewContent: true
+  label: GTM Advisory - Courses & Trainings
+-->
+<!doctype html>
+<html lang="en">
+<head>
+  {{ standard_header_includes }}
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ html_title }}</title>
+  {{ require_css(get_asset_url("../css/theme.css")) }}
+</head>
+<body style="--accent: {{ theme.brand_group.accent }}; --accent-deep: {{ theme.brand_group.accent_deep.color }};">
+
+  {% module "header" path="../modules/site-header.module", active_page="courses" %}
+
+  {% set home_url = theme.site_pages_group.home_page.url|default('/', true) %}
+
+  <section class="section" style="padding:72px 0 52px;">
+    <div class="wrap">
+      <a href="{{ home_url }}" class="back-link">&larr; Back to home</a>
+      <div class="eyebrow-label">COURSES &amp; TRAININGS</div>
+      <h1 class="page-h1">Learn the system, not just the playbook.</h1>
+      <p class="page-sub">Live and self paced training for marketing leaders and the teams running GTM day to day.</p>
+    </div>
+  </section>
+
+  <section class="section" style="padding:0 0 100px;">
+    <div class="wrap">
+      {% module "courses" path="../modules/courses-list.module" %}
+
+      <div class="cta-banner">
+        <div>
+          <h3>Training your whole team?</h3>
+          <p>We run private cohorts scoped to your stack and tools.</p>
+        </div>
+        <a href="{{ home_url }}#schedule" class="btn btn-fill" style="flex-shrink:0;">Schedule a Consultation</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--beige" style="padding:0 0 100px;">
+    <div class="wrap" style="padding-top:64px;padding-bottom:64px;">
+      <div style="margin-bottom:32px;">
+        <h3 style="font-size:22px;font-weight:700;margin:0;">Customer Feedback</h3>
+      </div>
+      {% module "reviews" path="../modules/reviews-list.module" %}
+    </div>
+  </section>
+
+  {% module "footer" path="../modules/site-footer.module" %}
+
+  {{ require_js(get_asset_url("../js/theme.js")) }}
+  {{ standard_footer_includes }}
+</body>
+</html>

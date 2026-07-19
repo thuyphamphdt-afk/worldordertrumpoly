@@ -1,0 +1,13 @@
+{
+  "label": "Capability List (HubDB)",
+  "css_assets": [],
+  "external_js": [],
+  "global": false,
+  "help_text": "Stacked numbered capability rows, sourced from the Capabilities HubDB table. The 'AI Powered Marketing Resource Planning' row is highlighted via its is_hub_row column.",
+  "host_template_types": ["PAGE"],
+  "js_assets": [],
+  "other_assets": [],
+  "smart_type": "NOT_SMART",
+  "tags": [],
+  "is_available_for_new_content": true
+}

@@ -1,0 +1,6 @@
+num,title,tag,description,is_hub_row,sort_order
+05,Content & Social Systems,,"Editorial engines, distribution calendars and creator operations that keep output consistent without a full in house team.",false,1
+04,Growth & Performance,,"Paid, lifecycle and experimentation roadmaps built around the channels your ICP actually spends time in.",false,2
+03,Brand & Positioning,,"Narrative, messaging architecture and category definition, the language everything else is built on.",false,3
+02,AI Powered Marketing Resource Planning,Orchestration layer,"Budget, headcount, tooling and channel mix modeled and rebalanced continuously, an operating model for marketing, not a spreadsheet.",true,4
+01,GTM Strategy,,"Market entry, ICP, pricing and launch sequencing, the foundation every other layer sits on.",false,5
